@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>  
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monitoramento Diário de Nutrição</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer src="app.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display" data-page="nutrition">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation Bar -->
+<header class="flex items-center justify-between border-b border-primary/10 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">NutriTrack</h2>
+</div>
+<label class="flex flex-col min-w-64 h-10">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-primary/5 border border-primary/10">
+<div class="text-primary/60 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-primary/40 px-4 text-sm" placeholder="Buscar alimentos, receitas..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-semibold transition-colors" href="index.html">Painel</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-semibold transition-colors" href="workout.html">Treinos</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1 transition-colors" href="nutrition.html">Nutrição</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-semibold transition-colors" href="community.html">Comunidade</a>
+</nav>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary/20 border-2 border-primary/30 flex items-center justify-center overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="User profile avatar showing a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEWI4jrk7qntoLQ1l3LuG5xvIY-Flx_bbLOEcqQEhBA4Vk-lVKPhjY5XZV9Ws8GgnWiBX6Eb5QEvnfZUPYJalvoGlLzXRwyoXUMv5bN_cQiehnVY55OEckd0ZyGa3IJY9bqSvyhviBWD-PgKrf1G4Wi05phZD8Bfgg8fYfZQ5dva6tzQBlfe29j6XOP496c5pWWYghLcHUhvCW28SRoMvyN6UiVR3MtrO5p-s1XhNDTV5asiq22ts5u8UGpwGiVipndMV6KoOIcWKY"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 sm:px-10 lg:px-40 py-8 max-w-[1440px] mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-3xl font-extrabold tracking-tight mb-2">Monitoramento Diário de Nutrição</h1>
+<p class="text-slate-500 dark:text-slate-400">Bem-vindo de volta, Alex. Você concluiu 65% da sua meta diária!</p>
+</div>
+<!-- Calorie Overview Card -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-8 shadow-sm border border-primary/5 flex flex-col md:flex-row items-center gap-10">
+<div class="relative flex items-center justify-center h-48 w-48">
+<svg class="transform -rotate-90 w-full h-full">
+<circle class="text-primary/10" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="16"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="193.52" stroke-width="16"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-black" data-calories-remaining>750</span>
+<span class="text-slate-400 text-xs font-bold uppercase tracking-widest">kcal restantes</span>
+</div>
+</div>
+<div class="flex-1 w-full grid grid-cols-2 gap-6">
+<div class="p-4 rounded-lg bg-primary/5 border border-primary/10">
+<p class="text-sm font-medium text-slate-500 mb-1">Consumido</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold" data-calories-consumed data-value="1450">1.450</span>
+<span class="text-xs text-slate-400 font-semibold uppercase">kcal</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<p class="text-sm font-medium text-slate-500 mb-1">Meta Diária</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold">2,200</span>
+<span class="text-xs text-slate-400 font-semibold uppercase">kcal</span>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex justify-between text-sm mb-2">
+<span class="font-bold">Progresso Diário</span>
+<span class="font-bold text-primary" data-calorie-progress-label>65%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full w-[65%]" data-calorie-progress></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Water Tracker -->
+<div class="bg-primary/10 dark:bg-primary/20 rounded-xl p-8 border border-primary/20 flex flex-col justify-between" data-water-widget="nutrition" data-water-current="1.8" data-water-goal="3.0">
+<div>
+<div class="flex items-center gap-3 text-primary mb-4">
+<span class="material-symbols-outlined">water_drop</span>
+<h3 class="font-bold text-lg">Consumo de Água</h3>
+</div>
+<p class="text-4xl font-black text-primary mb-1"><span data-water-current-display>1.8</span> <span class="text-lg font-bold">Litros</span></p>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Meta: <span data-water-goal-display>3.0</span> Litros</p>
+</div>
+<div class="flex gap-2 mt-6">
+<button class="flex-1 bg-primary text-white font-bold py-2 rounded-lg hover:brightness-110 transition-all" data-water-add="0.25">+ 250ml</button>
+<button class="flex-1 bg-white dark:bg-slate-900 text-primary border border-primary/30 font-bold py-2 rounded-lg hover:bg-primary/5 transition-all" data-water-add="0.5">+ 500ml</button>
+</div>
+</div>
+</div>
+<!-- Macro Breakdown -->
+<h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                    Composição de Macronutrientes
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Protein -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-blue-100 dark:border-blue-900/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-blue-600 dark:text-blue-400">Proteínas</h4>
+<p class="text-xs text-slate-400 font-bold uppercase">Meta alcançada: 75%</p>
+</div>
+<span class="material-symbols-outlined text-blue-500 bg-blue-50 dark:bg-blue-900/40 p-2 rounded-lg">fitness_center</span>
+</div>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-2xl font-bold">120g</span>
+<span class="text-sm text-slate-400">/ 160g</span>
+</div>
+<div class="w-full bg-blue-50 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+<div class="bg-blue-500 h-full rounded-full w-3/4"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-orange-100 dark:border-orange-900/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-orange-600 dark:text-orange-400">Carboidratos</h4>
+<p class="text-xs text-slate-400 font-bold uppercase">Meta alcançada: 60%</p>
+</div>
+<span class="material-symbols-outlined text-orange-500 bg-orange-50 dark:bg-orange-900/40 p-2 rounded-lg">bolt</span>
+</div>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-2xl font-bold">150g</span>
+<span class="text-sm text-slate-400">/ 250g</span>
+</div>
+<div class="w-full bg-orange-50 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+<div class="bg-orange-500 h-full rounded-full w-[60%]"></div>
+</div>
+</div>
+<!-- Fats -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-emerald-100 dark:border-emerald-900/30">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-bold text-emerald-600 dark:text-emerald-400">Gorduras</h4>
+<p class="text-xs text-slate-400 font-bold uppercase">Meta alcançada: 64%</p>
+</div>
+<span class="material-symbols-outlined text-emerald-500 bg-emerald-50 dark:bg-emerald-900/40 p-2 rounded-lg">opacity</span>
+</div>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-2xl font-bold">45g</span>
+<span class="text-sm text-slate-400">/ 70g</span>
+</div>
+<div class="w-full bg-emerald-50 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+<div class="bg-emerald-500 h-full rounded-full w-[64%]"></div>
+</div>
+</div>
+</div>
+<!-- Meal List -->
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+                        Refeições de Hoje
+                    </h3>
+<button class="bg-primary hover:brightness-110 text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all" data-add-meal>
+<span class="material-symbols-outlined text-lg">add</span>
+                        Adicionar Refeição
+                    </button>
+</div>
+<div class="space-y-4" data-meal-list id="meal-list">
+<!-- Café da Manhã -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-primary/5 flex items-center justify-between group hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center gap-5">
+<div class="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Breakfast bowl with yogurt, fruit and granola" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2oQKHQPQicrYwKLNlSax8nNfYdesxTErx38gwy9QLaNhiX6vFzrxcsWPAQkDGTdom0AS-6k3jm1GoD0EQSX4BmmE_irnMpm6W2wUFPet9RWdB0otvPKc2Q4z39Ps4zpO-HpuAVpGDjGFLO2dgBA_6GisUVp4kEs4YUeAJAcolBE2ihQ0o118VoySRIJ7iOD5mewLOGiTkRbDQjeZwsKHlbBEqrYD_sQBkKaDrUYB07rA2hB5NECNg7qLnmJc26UOUjNjoBkiuaJQC"/>
+</div>
+<div>
+<h5 class="font-bold text-lg">Café da Manhã</h5>
+<p class="text-sm text-slate-500">Aveia, Banana, Ovos Mexidos</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-lg font-black">450 <span class="text-sm font-bold text-slate-400">kcal</span></p>
+<p class="text-xs font-semibold text-blue-500">P: 25g | C: 50g | F: 12g</p>
+</div>
+<button class="h-10 w-10 rounded-full bg-primary/5 text-primary border border-primary/10 hover:bg-primary hover:text-white transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Almoço -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-primary/5 flex items-center justify-between group hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center gap-5">
+<div class="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="Chicken salad with quinoa and vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2uJYKdQm0jNYNtwI-frKkfR_msY6HXMJ-7WkCQ6Ul95yCSAWR45BXKKtcXmrP-s6pX9LMTmFElWyBvBT9dQTF12U-RpY1H9bBZ0m9sCpuppHc2oYQUs-RsKO3vcSPc0New9WswYTVIryCzxarys46ZYXQgwIizw4SKJt_eGLUcNiTDGG4z7r-6tjuoMGlCL28owxa3Hpb7t1dbplmkrYyyVGWdl6MFpiECRmux8uCoYu5gxrxO7PUvqPz1babyL1O6dGEAweAeXv8"/>
+</div>
+<div>
+<h5 class="font-bold text-lg">Almoço</h5>
+<p class="text-sm text-slate-500">Frango Grelhado, Arroz Integral, Salada</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-lg font-black">620 <span class="text-sm font-bold text-slate-400">kcal</span></p>
+<p class="text-xs font-semibold text-blue-500">P: 45g | C: 65g | F: 18g</p>
+</div>
+<button class="h-10 w-10 rounded-full bg-primary/5 text-primary border border-primary/10 hover:bg-primary hover:text-white transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Lanche -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-primary/5 flex items-center justify-between group hover:border-primary/30 transition-all shadow-sm">
+<div class="flex items-center gap-5">
+<div class="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="A handful of almonds and an apple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrDJ8PAKnEdL72XLnW1hFhq_Sjc2KDz440pmWTpR7yDDSubDI9cUfBQTfz34LAtY5dgBdOgmViODvY50edmAggkL9o9kQnaN_boZNo1W4IZQovIqRprwZJGs8LhIcsv6EasJhUIU14ZaKi8E-v8andVkSmtiQ2iqTAWshA5nIDML717d3rYPxj8lXFklv7ZUMkpukkasrP56NbMeX3G0BNkhhihksBCeqyb5tiqw0-vmF0N2PHoiYlDXLDur-kQKwKP_gb5Z7Z9rSi"/>
+</div>
+<div>
+<h5 class="font-bold text-lg">Lanche da Tarde</h5>
+<p class="text-sm text-slate-500">Shake de Whey, Amêndoas</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-lg font-black">380 <span class="text-sm font-bold text-slate-400">kcal</span></p>
+<p class="text-xs font-semibold text-blue-500">P: 30g | C: 15g | F: 22g</p>
+</div>
+<button class="h-10 w-10 rounded-full bg-primary/5 text-primary border border-primary/10 hover:bg-primary hover:text-white transition-all flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Jantar (Empty State Example) -->
+<div class="bg-slate-50 dark:bg-slate-800/50 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center gap-3">
+<div class="text-slate-400 dark:text-slate-600 flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl mb-2">dinner_dining</span>
+<h5 class="font-bold text-lg text-slate-600 dark:text-slate-400">Jantar</h5>
+<p class="text-sm">Nenhum item registrado ainda</p>
+</div>
+<button class="mt-2 bg-white dark:bg-slate-900 border border-primary/30 text-primary font-bold px-6 py-2 rounded-lg hover:bg-primary hover:text-white transition-all" data-add-dinner>Registrar Jantar</button>
+</div>
+</div>
+</main>
+<!-- Bottom Footer Info -->
+<footer class="mt-auto px-10 py-8 border-t border-primary/10 bg-white dark:bg-background-dark text-slate-500">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<p class="text-sm">Dados salvos localmente no navegador com opção de exportar e importar CSV</p>
+</div>
+<div class="flex gap-6 text-sm font-medium">
+<a class="hover:text-primary transition-colors" href="community.html#privacy">Política de Privacidade</a>
+<a class="hover:text-primary transition-colors" href="community.html#support">Suporte</a>
+<a class="hover:text-primary transition-colors" href="community.html#settings">Configurações do App</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+
+</body></html>

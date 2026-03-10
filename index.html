@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">  
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Painel da Academia</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+    <script defer src="app.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen"
+    data-page="dashboard">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden font-display">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Top Navigation Bar -->
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+                <div class="flex items-center gap-8">
+                    <div class="flex items-center gap-4 text-primary">
+                        <div class="size-6">
+                            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-slate-900 dark:text-white text-xl font-extrabold leading-tight tracking-tight">
+                            Academia</h2>
+                    </div>
+                    <label class="flex flex-col min-w-40 h-10 max-w-64">
+                        <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                            <div
+                                class="text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg">
+                                <span class="material-symbols-outlined text-xl">search</span>
+                            </div>
+                            <input
+                                class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-0 h-full placeholder:text-slate-400 px-4 rounded-r-lg text-sm"
+                                placeholder="Buscar treinos, refeições..." value="" />
+                        </div>
+                    </label>
+                </div>
+                <div class="flex flex-1 justify-end gap-8 items-center">
+                    <nav class="hidden lg:flex items-center gap-9">
+                        <a class="text-primary text-sm font-semibold border-b-2 border-primary pb-1" href="index.html">Painel</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="workout.html">Treinos</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="nutrition.html">Nutrição</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="community.html">Comunidade</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="progress.html">Progresso</a>
+                    </nav>
+                    <div class="flex items-center gap-4 border-l border-slate-200 dark:border-slate-800 pl-8">
+                        <a
+                            href="progress.html"
+                            class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                            Perfil
+                        </a>
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20"
+                            data-alt="Portrait of a young man smiling"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDHg1cu-C8OQjk6Xyf_KoKlDagyzgQnIOxFnrc1LKMWHd3hFQJgzyrraGv4OAry7Y8I-_GsQKa24d1cjcH81RLc96P4TrNY-MJA80E_QIfMMY36C3bUwX0RWq-7IT-wVvByWPY-yHxel0lMmx3PoTEKLIPGkINVclKycT0aD-zaoAE4JuFbCLMIPW03ajC3CtyyEnBS5XHU2dktAo0XUZIvdA0ywbsVa4tZ5MeVBHfe8GiPVixzRMkL5RzWk6Mhb5_U6BpwnguVM54J");'>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <main class="px-4 md:px-20 lg:px-40 flex flex-1 justify-center py-8">
+                <div class="layout-content-container flex flex-col max-w-[1024px] flex-1 gap-8">
+                    <!-- Welcome Header -->
+                    <div class="flex flex-wrap justify-between items-end gap-3 px-4">
+                        <div class="flex flex-col gap-1">
+                            <h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-tight">
+                                Olá, João!</h1>
+                            <p class="text-slate-500 dark:text-slate-400 text-lg font-medium">Você já queimou 450 kcal
+                                hoje. Continue assim!</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="progress.html#data-manager"
+                                class="flex items-center gap-2 rounded-xl px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold shadow-sm hover:bg-slate-50 transition-colors">
+                                <span class="material-symbols-outlined text-primary">add_circle</span>
+                                Registrar Peso
+                            </a>
+                            <a href="nutrition.html#meal-list"
+                                class="flex items-center gap-2 rounded-xl px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold shadow-sm hover:bg-slate-50 transition-colors">
+                                <span class="material-symbols-outlined text-primary">restaurant</span>
+                                Adicionar Refeição
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Featured Workout Card -->
+                    <div class="px-4 @container">
+                        <div
+                            class="flex flex-col items-stretch justify-start rounded-2xl overflow-hidden @xl:flex-row shadow-xl shadow-slate-200/50 dark:shadow-none bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                            <div class="w-full @xl:w-1/2 bg-center bg-no-repeat aspect-video bg-cover relative"
+                                data-alt="Fit person performing athletic exercises in a modern gym"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEU244XSadLfAdd_Hz3wiA0TR15PJaw60-juiMNaI12tWlZJkCAf-67AKsdDuYCpiTi9nt04h3-wDrIy1_WCnqSieqTVVSk_nQLAUvzdzC0I8Vk1G36zj84W0UGmjik937GK5d8oi_VA9YMPqJpobkOwodDpzhsXIUuxJpDjik2JE4s9tQ_M0pQk_yFDAfJJHBkTweLTyU9yaApmyUnvSiMucvlZ-yzNl4NkdEN-ssPYv31VJ7Q1iMIyyTVWhi_tmdL1OXdi2h-9nN");'>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                                    <span
+                                        class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Recomendado</span>
+                                </div>
+                            </div>
+                            <div class="flex w-full min-w-72 grow flex-col items-start justify-center gap-4 p-8">
+                                <div>
+                                    <h3 class="text-slate-900 dark:text-white text-2xl font-extrabold leading-tight">
+                                        Treino do Dia</h3>
+                                    <p class="text-primary font-bold mt-1">Força e Definição de Membros Superiores</p>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="material-symbols-outlined text-lg">schedule</span>
+                                            <span class="text-sm">45 min</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="material-symbols-outlined text-lg">bolt</span>
+                                            <span class="text-sm">Alta Intensidade</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">Foco em
+                                        movimentos controlados e intensidade máxima para hipertrofia e ganho de força.
+                                    </p>
+                                </div>
+                                <a href="workout.html"
+                                    class="flex w-full @xl:w-auto min-w-[160px] cursor-pointer items-center justify-center rounded-xl h-12 px-6 bg-primary text-white text-base font-bold shadow-lg shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all">
+                                    Iniciar Treino
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Nutrition Section -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 px-4">
+                        <!-- Main Macro Card -->
+                        <div
+                            class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+                            <div class="flex justify-between items-center mb-8">
+                                <h3 class="text-slate-900 dark:text-white text-xl font-bold">Resumo Nutricional</h3>
+                                <a class="text-primary text-sm font-bold flex items-center gap-1" href="nutrition.html">
+                                    Detalhes <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                </a>
+                            </div>
+                            <div class="flex flex-col md:flex-row items-center gap-12">
+                                <div class="relative size-48 flex items-center justify-center">
+                                    <div class="macro-donut size-48 absolute"></div>
+                                    <div
+                                        class="size-36 bg-white dark:bg-slate-900 rounded-full flex flex-col items-center justify-center z-10 shadow-inner">
+                                        <p class="text-slate-900 dark:text-white text-3xl font-black">1,850</p>
+                                        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">Kcal
+                                            Restantes</p>
+                                    </div>
+                                </div>
+                                <div class="flex-1 w-full grid grid-cols-1 gap-6">
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-end">
+                                            <span
+                                                class="text-sm font-bold text-slate-700 dark:text-slate-300">Proteína</span>
+                                            <span class="text-xs text-slate-500 font-medium">85g / 150g</span>
+                                        </div>
+                                        <div
+                                            class="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-blue-500 rounded-full" style="width: 56.6%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-end">
+                                            <span
+                                                class="text-sm font-bold text-slate-700 dark:text-slate-300">Carboidratos</span>
+                                            <span class="text-xs text-slate-500 font-medium">120g / 250g</span>
+                                        </div>
+                                        <div
+                                            class="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-orange-500 rounded-full" style="width: 48%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-end">
+                                            <span
+                                                class="text-sm font-bold text-slate-700 dark:text-slate-300">Gorduras</span>
+                                            <span class="text-xs text-slate-500 font-medium">40g / 70g</span>
+                                        </div>
+                                        <div
+                                            class="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-primary rounded-full" style="width: 57%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Stats Side Card -->
+                        <div class="flex flex-col gap-6">
+                            <div data-water-widget="dashboard" data-water-current="1.2" data-water-goal="3.0"
+                                class="flex-1 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined">water_drop</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-400 text-xs font-bold uppercase">Hidratação</p>
+                                        <p class="text-slate-900 dark:text-white text-lg font-bold"><span
+                                                data-water-current-display>1.2</span> / <span
+                                                data-water-goal-display>3.0</span> L</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-1 mt-4" data-water-bars>
+                                    <div class="h-8 flex-1 bg-primary rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary/20 rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary/20 rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary/20 rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary/20 rounded-sm" data-water-bar></div>
+                                    <div class="h-8 flex-1 bg-primary/20 rounded-sm" data-water-bar></div>
+                                </div>
+                                <button
+                                    data-water-add="0.25"
+                                    class="w-full mt-4 py-2 rounded-lg border border-primary text-primary text-xs font-bold hover:bg-primary/5 transition-colors">
+                                    Log 250ml
+                                </button>
+                            </div>
+                            <div
+                                class="flex-1 bg-gradient-to-br from-primary to-emerald-600 rounded-2xl p-6 shadow-xl shadow-primary/20 flex flex-col justify-between text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-white/80 text-xs font-bold uppercase">Meta de Peso</p>
+                                        <p class="text-2xl font-black">78.5 <span class="text-sm font-normal">kg</span>
+                                        </p>
+                                    </div>
+                                    <span class="material-symbols-outlined">trending_down</span>
+                                </div>
+                                <p class="text-sm font-medium mt-2">Faltam 2,5kg para sua meta de peso!</p>
+                                <div class="w-full bg-white/20 h-1.5 rounded-full mt-4">
+                                    <div class="bg-white h-full rounded-full" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Weekly Progress Graph (Minimalist) -->
+                    <div class="px-4">
+                        <div
+                            class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+                            <h3 class="text-slate-900 dark:text-white text-xl font-bold mb-6">Atividade Semanal</h3>
+                            <div class="grid grid-cols-7 gap-4 items-end h-40">
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg" style="height: 60%">
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">SEG</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-primary rounded-t-lg" style="height: 85%"></div>
+                                    <span class="text-xs font-bold text-slate-400">TER</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg" style="height: 40%">
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">QUA</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-primary rounded-t-lg" style="height: 95%"></div>
+                                    <span class="text-xs font-bold text-slate-400">QUI</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg" style="height: 55%">
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">SEX</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg" style="height: 30%">
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">SÁB</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-3">
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg" style="height: 0%">
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-400">DOM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head> 
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sessão de Treino Ativa - FitnessPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer src="app.js"></script>
+<script id="tailwind-config"> 
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen" data-page="workout">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">fitness_center</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">FitnessPro</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Painel</a>
+<a class="text-primary text-sm font-bold leading-normal" href="workout.html">Treinos</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="nutrition.html">Nutrição</a>
+<a class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="community.html">Comunidade</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar circle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWuZh4d-mhwGG1kNp4-tMY0uPlzUhInxry3irYsjWm9gwCkqPp4W8skhXg-ygoJZIlVIPLXV3vwGeV9HOy8OxJ3Nj9CVXDTN86xnZKRjHHvPEYZ1hl0DaDILYLLvjO_FRwCKJBC_6s0qazEU8uo9jN5IAzD6UoFcFGt1NJVMiEQnnjyIShCwbgHXJNNy-jaSFQM6lrkRWMDc2PEJLb1LEwugE_2USbsREmzqBgYjuYPXWCnuqETBHuHk_E8RpLCLgiDg_Tf7yxFKA_");'></div>
+</div>
+</header>
+<main class="px-4 md:px-40 flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<!-- Header & Session Title -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-6">
+<div class="flex min-w-72 flex-col gap-1">
+<span class="text-primary text-sm font-bold uppercase tracking-wider">Sessão Ativa</span>
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]" data-current-exercise>Evolução do Treino de Peito</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal" data-current-focus>Foco em movimentos concêntricos explosivos e excêntricos controlados.</p>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-bold">42:15</span>
+</div>
+</div>
+<!-- Progresso Geral da Sessão -->
+<div class="flex flex-col gap-3 p-6 bg-white dark:bg-slate-800/50 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 mb-8">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-normal">Progresso Geral da Sessão</p>
+<p class="text-primary text-sm font-bold leading-normal" data-workout-progress-count>2 / 6 Exercícios</p>
+</div>
+<div class="rounded-full h-3 bg-slate-100 dark:bg-slate-700 overflow-hidden">
+<div class="h-full rounded-full bg-primary" data-workout-progress-fill style="width: 33%;"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase" data-workout-progress-label>Continue assim! Você já concluiu 33% da sua rotina.</p>
+</div>
+<!-- Current Exercise Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Left: Demo & Details -->
+<div class="flex flex-col gap-6">
+<div class="overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-700 aspect-video relative group border border-slate-200 dark:border-slate-700 shadow-lg">
+<div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-white text-6xl drop-shadow-md">play_circle</span>
+</div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Video demonstration of barbell bench press technique" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZgnyQBYDfBo0AoIVmXF7123WkSxIX1du18J9-3v6x-Ir7r0KZwYyiEqMuWx1O9N1SfNNk23gAdOLDfUsl5nfp67SoXmV6MCduy8nmkC9zjRp6yYOK5iDLufHXhzitvwFBw4OG68jgkZ8_YGsgeH1Pt0mtzlXW7hWctnKUHiBtPGSLi1NqBSiBiCKRw1co1-UHjx891UxcHcOIuvUST6eHU6efsrsF5OuOWF6oD1ckkS0X2AuPuYttiZZmNRkRheqf-ZeUKfPeXOza");'></div>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="text-slate-900 dark:text-slate-100 text-2xl font-extrabold leading-tight" data-current-exercise>Supino Reto (Barbell Bench Press)</h2>
+<div class="flex flex-wrap gap-3 mt-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">Principal: Peitorais</span>
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold rounded-full">Secundário: Tríceps, Ombros</span>
+</div>
+<div class="mt-4 p-4 rounded-lg bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-700">
+<p class="text-slate-600 dark:text-slate-400 text-sm italic" data-current-cue>"Mantenha os pés firmes no chão, faça um leve arco na lombar e empurre a barra com controle."</p>
+</div>
+</div>
+</div>
+<!-- Right: Rastreador de Séries Table -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Rastreador de Séries</h3>
+<span class="text-sm font-medium text-slate-500">Meta: 3 Séries x 10 Reps</span>
+</div>
+<div class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<th class="px-4 py-3">Série</th>
+<th class="px-4 py-3">Peso (kg)</th>
+<th class="px-4 py-3">Reps</th>
+<th class="px-4 py-3 text-right">Feito</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700" data-sets-body>
+<!-- Set 1 (Completed) -->
+<tr class="bg-primary/5">
+<td class="px-4 py-4 font-bold text-slate-900 dark:text-slate-100">1</td>
+<td class="px-4 py-4">
+<input class="w-20 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" type="number" value="60"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-16 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" type="number" value="10"/>
+</td>
+<td class="px-4 py-4 text-right">
+<div class="inline-flex items-center justify-center size-6 rounded-full bg-primary text-white">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+</td>
+</tr>
+<!-- Set 2 (Current) -->
+<tr class="bg-white dark:bg-slate-800/20">
+<td class="px-4 py-4 font-bold text-slate-900 dark:text-slate-100">2</td>
+<td class="px-4 py-4">
+<input class="w-20 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" placeholder="60" type="number"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-16 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" placeholder="10" type="number"/>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="inline-flex items-center justify-center size-6 rounded-full border-2 border-slate-300 dark:border-slate-600 hover:border-primary transition-colors" data-set-complete="true" data-done="false">
+<span class="material-symbols-outlined text-sm text-transparent hover:text-primary">check</span>
+</button>
+</td>
+</tr>
+<!-- Set 3 -->
+<tr class="bg-white dark:bg-slate-800/20">
+<td class="px-4 py-4 font-bold text-slate-900 dark:text-slate-100">3</td>
+<td class="px-4 py-4">
+<input class="w-20 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" placeholder="60" type="number"/>
+</td>
+<td class="px-4 py-4">
+<input class="w-16 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-sm focus:ring-primary focus:border-primary" placeholder="10" type="number"/>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="inline-flex items-center justify-center size-6 rounded-full border-2 border-slate-300 dark:border-slate-600 hover:border-primary transition-colors" data-set-complete="true" data-done="false">
+<span class="material-symbols-outlined text-sm text-transparent hover:text-primary">check</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 hover:border-primary hover:text-primary transition-all font-bold" data-add-set>
+<span class="material-symbols-outlined">add_circle</span>
+                                Adicionar Série Extra
+                            </button>
+</div>
+</div>
+<!-- Action Controls Footer -->
+<div class="mt-12 flex flex-col sm:flex-row items-center gap-4 py-8 border-t border-slate-200 dark:border-slate-700">
+<button class="flex-1 w-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-3 hover:bg-slate-200 transition-colors" data-rest-button>
+<span class="material-symbols-outlined">timer_10_alt_1</span>
+                            Temporizador de Descanso: <span class="text-primary" data-rest-seconds>90s</span>
+</button>
+<button class="flex-[2] w-full bg-primary text-white font-black text-lg py-4 px-6 rounded-xl flex items-center justify-center gap-3 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all hover:translate-y-[-2px]" data-next-exercise>
+                            Próximo Exercício
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Upcoming Preview -->
+<div class="mt-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-800/30 flex items-center gap-4">
+<div class="size-12 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">trending_up</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase">A Seguir</p>
+<p class="text-slate-900 dark:text-slate-100 font-bold" data-upcoming-exercise>Crucifixo Inclinado com Halteres</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> 
+<head> 
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Comunidade da Academia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  <script defer src="app.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#10b77f",
+            "background-light": "#f6f8f7",
+            "background-dark": "#10221c",
+          },
+          fontFamily: {
+            display: ["Manrope", "sans-serif"]
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden font-display">
+    <header
+      class="flex items-center justify-between border-b border-primary/10 bg-white dark:bg-slate-900 px-6 lg:px-10 py-4 sticky top-0 z-50">
+      <div class="flex items-center gap-3 text-primary">
+        <span class="material-symbols-outlined text-3xl">groups</span>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Comunidade</h1>
+      </div>
+      <nav class="flex items-center gap-6 text-sm font-semibold">
+        <a class="hover:text-primary transition-colors" href="index.html">Painel</a>
+        <a class="hover:text-primary transition-colors" href="workout.html">Treinos</a>
+        <a class="hover:text-primary transition-colors" href="nutrition.html">Nutrição</a>
+        <a class="hover:text-primary transition-colors" href="progress.html">Progresso</a>
+      </nav>
+    </header>
+
+    <main class="w-full max-w-[1200px] mx-auto px-6 lg:px-10 py-8 flex-1 space-y-8">
+      <section id="community"
+        class="bg-white dark:bg-slate-900 rounded-2xl border border-primary/10 p-8 shadow-sm">
+        <div class="flex flex-col gap-2 mb-6">
+          <p class="text-primary text-sm font-bold uppercase tracking-widest">Rede de apoio</p>
+          <h2 class="text-3xl font-black">Desafios, fóruns e parceiros de treino</h2>
+          <p class="text-slate-500 dark:text-slate-400 max-w-2xl">A comunidade reúne alunos em desafios semanais,
+            acompanhamento de hábitos e trocas sobre treino, nutrição e recuperação.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50 dark:bg-slate-800/50">
+            <p class="text-sm font-bold text-primary mb-2">Desafio da Semana</p>
+            <h3 class="font-extrabold mb-2">5 treinos em 7 dias</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Acompanhe consistência e compartilhe evolução com o grupo.</p>
+          </article>
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50 dark:bg-slate-800/50">
+            <p class="text-sm font-bold text-primary mb-2">Parceiros</p>
+            <h3 class="font-extrabold mb-2">Treino em dupla</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Conecte usuários com metas e horários parecidos.</p>
+          </article>
+          <article class="rounded-xl border border-slate-200 dark:border-slate-800 p-5 bg-slate-50 dark:bg-slate-800/50">
+            <p class="text-sm font-bold text-primary mb-2">Nutrição</p>
+            <h3 class="font-extrabold mb-2">Receitas dos alunos</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Ideias rápidas para bater proteína e manter aderência.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="privacy" class="bg-white dark:bg-slate-900 rounded-2xl border border-primary/10 p-8 shadow-sm">
+        <h2 class="text-2xl font-black mb-3">Política de Privacidade</h2>
+        <p class="text-slate-500 dark:text-slate-400">Os dados de treino, hidratação, medidas e refeições ficam
+          salvos localmente no navegador. Você pode exportar ou importar um arquivo CSV pela área de progresso.</p>
+      </section>
+
+      <section id="support" class="bg-white dark:bg-slate-900 rounded-2xl border border-primary/10 p-8 shadow-sm">
+        <h2 class="text-2xl font-black mb-3">Suporte</h2>
+        <p class="text-slate-500 dark:text-slate-400">Suporte operacional: atendimento@academia.local</p>
+        <p class="text-slate-500 dark:text-slate-400">Janela de resposta: segunda a sexta, das 8h às 18h.</p>
+      </section>
+
+      <section id="settings" class="bg-white dark:bg-slate-900 rounded-2xl border border-primary/10 p-8 shadow-sm">
+        <h2 class="text-2xl font-black mb-3">Configurações do App</h2>
+        <p class="text-slate-500 dark:text-slate-400">Ajuste metas de peso, ingestão hídrica e faça backup local dos
+          dados com exportação e importação em CSV.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
